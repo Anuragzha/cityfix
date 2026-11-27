@@ -6,19 +6,33 @@ on:
 jobs:
   deploy_web_and_rules:
     name: Deploy Web Portals to Firebase Hosting
-    if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' && secrets.FIREBASE_PROJECT_ID != '' }}
     runs-on: ubuntu-latest
     steps:
+      - name: Verify required GitHub Secrets
+        env:
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: |
+          if [ -z "$FIREBASE_SA_JSON" ] || [ -z "$FIREBASE_PROJECT_ID" ]; then
+            echo "FIREBASE_SERVICE_ACCOUNT or FIREBASE_PROJECT_ID secret is not set. Skipping deploy."
+            exit 0
+          fi
+          echo "DEPLOY_ENABLED=true" >> "$GITHUB_ENV"
+
       - name: Checkout repository
+        if: env.DEPLOY_ENABLED == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Flutter
+        if: env.DEPLOY_ENABLED == 'true'
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.44.1'
           channel: stable
           cache: true
 
       - name: Restore Firebase web configs from Secrets
+        if: env.DEPLOY_ENABLED == 'true'
         env:
           CITIZEN_FIREBASE_OPTIONS_DART: ${{ secrets.CITIZEN_FIREBASE_OPTIONS_DART }}
           CITIZEN_FIREBASE_SW_JS: ${{ secrets.CITIZEN_FIREBASE_SW_JS }}
@@ -31,17 +45,21 @@ jobs:
           printf '%s\n' "$ADMIN_FIREBASE_SW_JS" > apps/admin_dashboard/web/firebase-messaging-sw.js
 
       - name: Build Citizen Web Release
+        if: env.DEPLOY_ENABLED == 'true'
         working-directory: apps/citizen_app
         run: flutter pub get && flutter build web --release
 
       - name: Build Admin Web Release
+        if: env.DEPLOY_ENABLED == 'true'
         working-directory: apps/admin_dashboard
         run: flutter pub get && flutter build web --release
 
       - name: Install Firebase CLI
+        if: env.DEPLOY_ENABLED == 'true'
         run: npm install -g firebase-tools
 
       - name: Deploy Citizen & Admin Hosting + Firestore Rules
+        if: env.DEPLOY_ENABLED == 'true'
         env:
           FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
@@ -54,25 +72,40 @@ jobs:
 
   build_android_apk:
     name: Build Citizen Android APK
-    if: ${{ secrets.CITIZEN_GOOGLE_SERVICES_JSON != '' && secrets.CITIZEN_FIREBASE_OPTIONS_DART != '' }}
     runs-on: ubuntu-latest
     steps:
+      - name: Verify Android Firebase Secrets
+        env:
+          CITIZEN_GOOGLE_SERVICES_JSON: ${{ secrets.CITIZEN_GOOGLE_SERVICES_JSON }}
+          CITIZEN_FIREBASE_OPTIONS_DART: ${{ secrets.CITIZEN_FIREBASE_OPTIONS_DART }}
+        run: |
+          if [ -z "$CITIZEN_GOOGLE_SERVICES_JSON" ] || [ -z "$CITIZEN_FIREBASE_OPTIONS_DART" ]; then
+            echo "CITIZEN_GOOGLE_SERVICES_JSON or CITIZEN_FIREBASE_OPTIONS_DART secret is not set. Skipping APK build."
+            exit 0
+          fi
+          echo "APK_ENABLED=true" >> "$GITHUB_ENV"
+
       - name: Checkout repository
+        if: env.APK_ENABLED == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Java 17
+        if: env.APK_ENABLED == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Flutter
+        if: env.APK_ENABLED == 'true'
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.44.1'
           channel: stable
           cache: true
 
       - name: Restore Android Firebase Secrets
+        if: env.APK_ENABLED == 'true'
         env:
           CITIZEN_FIREBASE_OPTIONS_DART: ${{ secrets.CITIZEN_FIREBASE_OPTIONS_DART }}
           CITIZEN_GOOGLE_SERVICES_JSON: ${{ secrets.CITIZEN_GOOGLE_SERVICES_JSON }}
@@ -81,10 +114,12 @@ jobs:
           printf '%s\n' "$CITIZEN_GOOGLE_SERVICES_JSON" > apps/citizen_app/android/app/google-services.json
 
       - name: Build Release APK
+        if: env.APK_ENABLED == 'true'
         working-directory: apps/citizen_app
         run: flutter pub get && flutter build apk --release
 
       - name: Upload APK Artifact
+        if: env.APK_ENABLED == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cityfix-citizen-release-apk
