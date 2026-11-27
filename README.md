@@ -21,13 +21,13 @@
 
 ### Citizen App & Web PWA (`https://cityfix-app.web.app`)
 
-| Animated Splash Screen | Civic Welcome Portal | Create Citizen Account |
-| :---: | :---: | :---: |
-| <img src="assets/screenshots/citizen_splash.png" alt="Citizen Splash Screen" width="240"/> | <img src="assets/screenshots/citizen_welcome.png" alt="Citizen Welcome Screen" width="240"/> | <img src="assets/screenshots/citizen_signup.png" alt="Citizen Create Account" width="240"/> |
+| Animated Splash Screen | Civic Welcome Portal | Create Citizen Account | Home Dashboard & Live Map |
+| :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/citizen_splash.png" alt="Citizen Splash Screen" width="200"/> | <img src="assets/screenshots/citizen_welcome.png" alt="Citizen Welcome Screen" width="200"/> | <img src="assets/screenshots/citizen_signup.png" alt="Citizen Create Account" width="200"/> | <img src="assets/screenshots/citizen_home_dashboard.png" alt="Citizen Home Dashboard" width="200"/> |
 
-| Home Dashboard & Live Map | Issue Details & Photo Evidence | Audited Resolution Timeline & Map |
+| Issue Details & Photo Evidence | Audited Resolution Timeline & Map | Citizen Profile & Civic Score |
 | :---: | :---: | :---: |
-| <img src="assets/screenshots/citizen_home_dashboard.png" alt="Citizen Home Dashboard" width="240"/> | <img src="assets/screenshots/citizen_issue_details.jpg" alt="Issue Details and Photos" width="240"/> | <img src="assets/screenshots/citizen_issue_timeline_map.png" alt="Resolution Timeline and Pinned Location" width="240"/> |
+| <img src="assets/screenshots/citizen_issue_details.jpg" alt="Issue Details and Photos" width="230"/> | <img src="assets/screenshots/citizen_issue_timeline_map.png" alt="Resolution Timeline and Pinned Location" width="230"/> | <img src="assets/screenshots/citizen_profile.png" alt="Citizen Profile and Gamification" width="230"/> |
 
 ### Municipal Admin Command Center (`https://cityfix-ops.web.app`)
 
