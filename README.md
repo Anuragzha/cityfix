@@ -3,6 +3,7 @@
 ![CityFix Emblem](packages/cityfix_design_system/assets/brand/cityfix_emblem.png)
 
 [![CityFix CI](https://github.com/Anuragzha/cityfix/actions/workflows/ci.yml/badge.svg)](https://github.com/Anuragzha/cityfix/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Anuragzha/cityfix?label=release&color=0B2545)](https://github.com/Anuragzha/cityfix/releases/latest)
 
 **CityFix** is a full-stack Pan-India civic infrastructure grievance reporting and municipal operations platform built with **Flutter**, **Riverpod**, **GoRouter**, **Cloud Firestore**, **Firebase Authentication**, and **Firebase Cloud Messaging**. It connects citizens across Indian PIN codes reporting local civic issues with municipal administrators managing priority triage, department dispatch, SLA tracking, and transparent resolution.
 
@@ -212,3 +213,34 @@ firebase deploy --only firestore:rules,firestore:indexes --project <YOUR_PROJECT
 | `CITIZEN_GOOGLE_SERVICES_JSON` | Contents of `apps/citizen_app/android/app/google-services.json` |
 | `ADMIN_FIREBASE_OPTIONS_DART` | Contents of `apps/admin_dashboard/lib/firebase_options.dart` |
 | `ADMIN_FIREBASE_SW_JS` | Contents of `apps/admin_dashboard/web/firebase-messaging-sw.js` |
+
+---
+
+## Releases & Downloads
+
+| Version | Date | Android APK | Release Notes |
+| --- | --- | --- | --- |
+| **v1.0.0** | Nov 28, 2026 | [CityFix-v1.0.0.apk](https://github.com/Anuragzha/cityfix/releases/download/v1.0.0/CityFix-v1.0.0.apk) *(58.3 MB)* | [View Release](https://github.com/Anuragzha/cityfix/releases/tag/v1.0.0) |
+
+> **System Requirements (Android APK):** Android 6.0+ (API 23+), ~58 MB storage, Camera + GPS permissions for issue reporting, Internet for Firebase sync.
+
+---
+
+## Security & Credentials
+
+All sensitive credentials are **excluded from this repository** via `.gitignore`:
+
+| File / Pattern | Why Excluded |
+| --- | --- |
+| `**/firebase_options.dart` | Contains Firebase API keys, App IDs, Sender IDs |
+| `**/firebase-messaging-sw.js` | Contains FCM Web push credentials |
+| `**/google-services.json` | Android Firebase configuration |
+| `.firebaserc` | Firebase project binding |
+| `*.keystore`, `*.jks`, `**/key.properties` | Android release signing keystore |
+| `.env`, `.env.*` | Environment variable overrides |
+
+**Safe-to-commit example templates** are provided at:
+- `apps/citizen_app/lib/firebase_options.example.dart`
+- `apps/citizen_app/web/firebase-messaging-sw.example.js`
+- `apps/admin_dashboard/lib/firebase_options.example.dart`
+- `apps/admin_dashboard/web/firebase-messaging-sw.example.js`
